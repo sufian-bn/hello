@@ -1,1 +1,585 @@
-Hello, This is <b>Abu Sufian</b>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abu Sufian — Senior Systems, Backend & Mobile Engineer</title>
+  <meta name="description" content="Senior Software Engineer specializing in high-scale Java/Spring systems, E2EE/WebRTC real-time communication, native Android/NDK, and self-hosted DevOps infrastructure." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #111620;
+      --surface-hover: #171e2c;
+      --border: #1e2636;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    /* Header & Status */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 0.875rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0e14;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.9; text-decoration: none; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-hover); text-decoration: none; }
+
+    /* Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      border-radius: 8px;
+    }
+
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-family: var(--mono);
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    /* Case Studies / Projects */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: #334155; }
+    .card.hidden { display: none; }
+
+    .card-meta {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .role {
+      border-left: 2px solid var(--border);
+      padding-left: 1.25rem;
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .role-title { font-weight: 700; font-size: 1.05rem; }
+    .role-company { color: var(--accent); font-weight: 600; }
+    .role-date { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+
+    .role ul {
+      padding-left: 1.1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .role li { margin-bottom: 0.4rem; }
+
+    /* Tech Matrix */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 4rem;
+    }
+
+    .stack-box h4 {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .stack-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    #copy-toast {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--green);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="status-badge">
+        <span class="dot"></span> Available for Remote Contracts & Senior Engineering Roles
+      </div>
+      <h1>Abu Sufian</h1>
+      <p class="lead">
+        Senior Systems, Backend &amp; Mobile Engineer. I build zero-knowledge encrypted communication platforms, billion-record Java data pipelines, low-level Android C++/NDK drivers, and self-hosted cloud infrastructure.
+      </p>
+      <div class="cta-group">
+        <button class="btn btn-primary" onclick="copyEmail()">Copy Email Address</button>
+        <a class="btn btn-secondary" href="https://github.com/sufyan-info" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-secondary" href="#systems">Selected Architecture</a>
+        <span id="copy-toast">Copied to clipboard!</span>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <div class="metric-card">
+        <span class="metric-val">1B+</span>
+        <span class="metric-label">News records crawled &amp; indexed across 50,000+ daily sources</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-val">E2EE</span>
+        <span class="metric-label">Signal-grade messaging + WebRTC voice/video architecture</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-val">C++ / NDK</span>
+        <span class="metric-label">Custom ultrasonic USB audio drivers &amp; real-time DSP on Android</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-val">6+ Countries</span>
+        <span class="metric-label">Remote delivery across USA, Austria, Canada, Romania &amp; India</span>
+      </div>
+    </section>
+
+    <section id="systems">
+      <div class="section-header">
+        <h2>Selected Systems &amp; Architecture</h2>
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
+          <button class="filter-btn" onclick="filterCards('backend', this)">Distributed Systems</button>
+          <button class="filter-btn" onclick="filterCards('mobile', this)">Android / C++ / ML</button>
+          <button class="filter-btn" onclick="filterCards('infra', this)">DevOps / Infra</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-cat="backend mobile">
+          <div>
+            <div class="card-meta">CRYPTOGRAPHY &amp; REAL-TIME COMMS</div>
+            <h3>End-to-End Encrypted Messaging &amp; WebRTC Suite</h3>
+            <p>
+              Architected a full-stack Signal-protocol-inspired messaging system featuring zero-knowledge client-side encryption (RSA-4096, AES-256-GCM), STOMP/SockJS WebSockets, and low-latency WebRTC voice/video calling backed by self-hosted CoTURN servers.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">Java / Spring Boot</span>
+            <span class="tag">WebRTC</span>
+            <span class="tag">WebSockets</span>
+            <span class="tag">Android Native</span>
+            <span class="tag">E2EE</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="backend infra">
+          <div>
+            <div class="card-meta">HIGH-THROUGHPUT DATA PIPELINE</div>
+            <h3>Exopid News — 1B+ Record Crawler &amp; Search Engine</h3>
+            <p>
+              Built an autonomous Java multi-threaded web crawler and indexing engine ingesting 50,000+ multilingual news sources daily. Scaled past 1 billion stored snippets with full-text search, deduplication, and native Android &amp; web clients.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">OpenSearch / Elastic</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Distributed Crawling</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="mobile">
+          <div>
+            <div class="card-meta">EMBEDDED / HARDWARE / NDK</div>
+            <h3>Ultrasonic USB Audio Driver &amp; Predictive Acoustic ML</h3>
+            <p>
+              Engineered a custom low-level USB audio driver in C/C++ via Android NDK to bypass standard OS audio resampling for ultrasonic frequencies, paired with real-time FFT spectrum analysis and TensorFlow gear-condition prediction.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">C / C++</span>
+            <span class="tag">Android NDK</span>
+            <span class="tag">USB Isochronous</span>
+            <span class="tag">TensorFlow</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="mobile backend">
+          <div>
+            <div class="card-meta">COMPUTER VISION &amp; EDGE AI</div>
+            <h3>Real-Time AR Hair Segmentation &amp; Style Recommender</h3>
+            <p>
+              Built live mobile camera hair-coloring previews using Google MediaPipe and OpenCV, backed by a 50,000+ image scraping and facial-attribute classification pipeline (FaceNet, MTCNN) for salon style recommendations.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">MediaPipe</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">Python / Flask</span>
+            <span class="tag">FaceNet</span>
+            <span class="tag">AWS DynamoDB</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="mobile backend">
+          <div>
+            <div class="card-meta">CUSTOM PROTOCOL CLIENT</div>
+            <h3>Custom Telegram Engine for Multi-Group Language Learning</h3>
+            <p>
+              Built a specialized mobile client interfacing directly with Telegram APIs/MTProto data streams to deliver custom pedagogical workflows, group moderation, and structured UI unavailable in standard Telegram clients.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">Android</span>
+            <span class="tag">Telegram API</span>
+            <span class="tag">Custom UI/UX</span>
+            <span class="tag">Real-Time Sync</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="infra">
+          <div>
+            <div class="card-meta">BARE-METAL &amp; HYBRID CLOUD</div>
+            <h3>Zero-Trust Self-Hosted Infrastructure &amp; WAL Replication</h3>
+            <p>
+              Provisioned and hardened Proxmox virtualization clusters, multi-node SSL-encrypted OpenSearch clusters, PostgreSQL primary/replica setups with continuous WAL archiving, and GitLab CI/CD pipelines with encrypted off-site backups.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">Proxmox</span>
+            <span class="tag">PostgreSQL WAL</span>
+            <span class="tag">Docker / K8s</span>
+            <span class="tag">Nginx / AWS ELB</span>
+            <span class="tag">GitLab CI</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>Work History</h2>
+      </div>
+      <div class="timeline">
+        <div class="role">
+          <div class="role-header">
+            <div>
+              <span class="role-title">Remote Developer &amp; Systems Engineer</span> — <span class="role-company">Zoracorp (Maryland, USA)</span>
+            </div>
+            <span class="role-date">Feb 2020 – Present</span>
+          </div>
+          <ul>
+            <li>Architected Spring Boot REST APIs, WebSocket/WebRTC real-time services, and distributed Python (Flask/Django) &amp; Node.js microservices across PostgreSQL, MongoDB, and Redis.</li>
+            <li>Managed hybrid scaling with AWS ELB and Nginx, full Elastic Stack observability (Elasticsearch, Logstash, Kibana, Filebeat), and automated CI/CD pipelines via GitLab CI and AWS CodePipeline.</li>
+            <li>Built production Android POS integrations on the Clover Payment Processor SDK and real-time MediaPipe/TensorFlow computer vision features.</li>
+          </ul>
+        </div>
+
+        <div class="role">
+          <div class="role-header">
+            <div>
+              <span class="role-title">Remote Developer &amp; DevOps Engineer</span> — <span class="role-company">E-Business Inc (USA)</span>
+            </div>
+            <span class="role-date">2024 (Contract)</span>
+          </div>
+          <ul>
+            <li>Administered production Proxmox hypervisor environments, deployed SSL-hardened OpenSearch clusters, and configured PostgreSQL high-availability replication with WAL archiving.</li>
+          </ul>
+        </div>
+
+        <div class="role">
+          <div class="role-header">
+            <div>
+              <span class="role-title">Remote Application Developer</span> — <span class="role-company">Senzoro (Vienna, Austria)</span>
+            </div>
+            <span class="role-date">Sep 2020 – Feb 2021</span>
+          </div>
+          <ul>
+            <li>Developed a C/C++ Android NDK ultrasonic USB audio driver and real-time acoustic spectrum TensorFlow classifier for industrial gear condition monitoring.</li>
+          </ul>
+        </div>
+
+        <div class="role">
+          <div class="role-header">
+            <div>
+              <span class="role-title">Senior Android &amp; Full-Stack Developer</span> — <span class="role-company">Quantum Foundation (Dhaka)</span>
+            </div>
+            <span class="role-date">Dec 2016 – Jan 2023 (Volunteer Maintainer)</span>
+          </div>
+          <ul>
+            <li>Built and maintained flagship native Android applications, engineered an End-to-End Encrypted messaging &amp; WebRTC calling platform, and built Firebase/email notification webhooks.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>Core Technical Arsenal</h2>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-box">
+          <h4>Languages</h4>
+          <p>Java (Expert), C / C++ (NDK), Kotlin, TypeScript, JavaScript, Python, SQL, HTML5/CSS3</p>
+        </div>
+        <div class="stack-box">
+          <h4>Backend &amp; Real-Time</h4>
+          <p>Spring Boot, WebRTC, WebSockets (STOMP), Node.js, Flask, Django, REST, Microservices</p>
+        </div>
+        <div class="stack-box">
+          <h4>Mobile &amp; Edge ML</h4>
+          <p>Android SDK/NDK, MediaPipe, OpenCV, TensorFlow, Clover POS SDK, Custom USB/Audio</p>
+        </div>
+        <div class="stack-box">
+          <h4>Data &amp; Infrastructure</h4>
+          <p>PostgreSQL (WAL/Replication), OpenSearch, Elastic Stack, Redis, MongoDB, Proxmox, Docker, AWS, GitLab CI</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Abu Sufian • Remote Software &amp; Systems Engineer</div>
+      <div>
+        <a href="https://github.com/sufyan-info" target="_blank" rel="noopener">github.com/sufyan-info</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Replace with your preferred contact email before pushing
+    const CONTACT_EMAIL = "sufian@exopid.com";
+
+    function copyEmail() {
+      navigator.clipboard.writeText(CONTACT_EMAIL).then(() => {
+        const toast = document.getElementById("copy-toast");
+        toast.textContent = `Copied: ${CONTACT_EMAIL}`;
+        toast.style.display = "inline";
+        setTimeout(() => { toast.style.display = "none"; }, 3000);
+      });
+    }
+
+    function filterCards(category, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      document.querySelectorAll(".card").forEach(card => {
+        if (category === "all" || card.dataset.cat.includes(category)) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
